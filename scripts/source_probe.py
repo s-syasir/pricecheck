@@ -29,6 +29,8 @@ APP_UA = "PriceCheck/0.2 (personal app)"
 TARGET_KEY = "9f36aeafbe60771e321a7cc95a78140772ab3e96"
 
 results = []  # (level, check, detail)
+# Target answers 435 to bots; 429 is rate limiting
+BLOCKED = {429, 435}
 
 
 def fetch(url, ua=BROWSER, headers=None, data=None, timeout=25):
@@ -71,6 +73,10 @@ def record(level, check, detail=""):
 
 def expect(name, status, data, required, level="FAIL", url=""):
     """Record OK when every path has a value, else `level` naming what's gone."""
+    # bot protection on datacenter IPs (GitHub's runners), not a changed API; phones on home or mobile data get through
+    if status in BLOCKED:
+        record("WARN", name, f"HTTP {status}: blocked from this network; rerun from a home connection to be sure")
+        return False
     if data is None:
         record(level, name, f"HTTP {status}, no JSON {url}".strip())
         return False
