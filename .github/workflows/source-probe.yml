@@ -1,0 +1,45 @@
+name: Source probe
+
+# Weekly check that every price source still answers the way the app expects.
+# Amazon is left out on purpose: each run would spend one of Canopy's free monthly lookups.
+on:
+  schedule:
+    - cron: "23 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe sources
+        id: probe
+        env:
+          # repository secrets; Kroger is skipped with a warning when they're absent
+          KROGER_ID: ${{ secrets.KROGER_ID }}
+          KROGER_SECRET: ${{ secrets.KROGER_SECRET }}
+        run: |
+          set -o pipefail
+          python3 scripts/source_probe.py --kroger | tee probe.txt
+      - name: Job summary
+        if: always()
+        run: |
+          { echo '### Sources'; echo '```'; cat probe.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Open an issue on failure
+        if: failure() && steps.probe.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Source probe failing"
+          body=$(printf 'The weekly source check failed: %s\n\n```\n%s\n```\n' "$RUN_URL" "$(grep -E '^FAIL' probe.txt)")
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

@@ -1,0 +1,20 @@
+node_modules/
+.expo/
+dist/
+*.pyc
+__pycache__/
+.venv/
+.env
+*.db
+android/
+ios/
+# build outputs and anything machine- or key-specific
+apk/
+*.apk
+*.idsig
+*.aab
+*.jks
+*.keystore
+*.env
+scripts/local.env
+probe-*.txt

@@ -1,0 +1,21 @@
+# Example only. Copy into the homelab compose folder when ready to deploy.
+services:
+  pricecheck:
+    build: .
+    container_name: pricecheck
+    restart: unless-stopped
+    env_file: .env  # PRICECHECK_TOKEN, KROGER_CLIENT_ID, KROGER_CLIENT_SECRET
+    volumes:
+      - ./data:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pricecheck.rule=Host(`pricecheck.example.org`)"
+      - "traefik.http.routers.pricecheck.entrypoints=websecure"
+      - "traefik.http.routers.pricecheck.tls=true"
+      - "traefik.http.services.pricecheck.loadbalancer.server.port=8787"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

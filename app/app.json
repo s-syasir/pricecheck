@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "PriceCheck",
+    "slug": "pricecheck",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "org.yasirsgarage.pricecheck",
+      "infoPlist": {
+        "NSCameraUsageDescription": "PriceCheck uses the camera to scan barcodes and read product labels."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#34E89E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "org.yasirsgarage.pricecheck"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "PriceCheck uses the camera to scan barcodes and read product labels.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PriceCheck reads receipt photos you pick to save their prices.",
+          "cameraPermission": "PriceCheck uses the camera to scan barcodes, labels and receipts.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-web-browser",
+      "expo-sqlite",
+      "expo-background-task",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#34E89E"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true,
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }"
+          }
+        }
+      ]
+    ],
+    "scheme": "pricecheck",
+    "backgroundColor": "#0A0A0C",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
