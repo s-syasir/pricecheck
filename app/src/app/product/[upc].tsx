@@ -399,7 +399,7 @@ export default function ProductScreen() {
         <GlassIcon onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
         <View style={{ flex: 1 }} />
         {product && (
-          <Pressy onPress={toggleList} style={[styles.glass, { borderColor: listed ? t.accent : t.border, marginRight: 8 }]}>
+          <Pressy onPress={toggleList} accessibilityLabel={listed ? 'Remove from list' : 'Add to list'} style={[styles.glass, { borderColor: listed ? t.accent : t.border, marginRight: 8 }]}>
             <BlurView intensity={50} tint={t.dark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
             {listed && <View style={[StyleSheet.absoluteFill, { backgroundColor: t.accentSoft }]} />}
             <Icon name={listed ? 'check' : 'cart'} size={19} color={listed ? t.accent : t.text} />
@@ -470,7 +470,7 @@ function OfferSkeleton() {
 function GlassIcon({ onPress }: { onPress: () => void }) {
   const t = useTheme();
   return (
-    <Pressy onPress={onPress} style={[styles.glass, { borderColor: t.border }]}>
+    <Pressy onPress={onPress} accessibilityLabel="Back" style={[styles.glass, { borderColor: t.border }]}>
       <BlurView intensity={50} tint={t.dark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
       <Icon name="back" size={20} color={t.text} />
     </Pressy>

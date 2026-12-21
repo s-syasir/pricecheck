@@ -119,11 +119,11 @@ export default function ShoppingList() {
         contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 40, paddingHorizontal: 20 }}
       >
         <View style={styles.head}>
-          <Pressy onPress={() => router.back()} style={[styles.glass, { borderColor: t.border, backgroundColor: t.card }]}>
+          <Pressy onPress={() => router.back()} accessibilityLabel="Back" style={[styles.glass, { borderColor: t.border, backgroundColor: t.card }]}>
             <Icon name="back" size={20} color={t.text} />
           </Pressy>
           <Text style={[styles.title, { color: t.text }]}>Shopping list</Text>
-          <Pressy onPress={() => router.push('/receipt')} style={[styles.glass, { borderColor: t.border, backgroundColor: t.card }]}>
+          <Pressy onPress={() => router.push('/receipt')} accessibilityLabel="Scan a receipt" style={[styles.glass, { borderColor: t.border, backgroundColor: t.card }]}>
             <Icon name="receipt" size={19} color={t.text} />
           </Pressy>
         </View>
@@ -146,7 +146,7 @@ export default function ShoppingList() {
               </Pressy>
             )}
           </View>
-          <Pressy onPress={() => findProduct()} style={[styles.glass, styles.big, { borderColor: t.border, backgroundColor: t.card }]}>
+          <Pressy onPress={() => findProduct()} accessibilityLabel="Find a product to add" style={[styles.glass, styles.big, { borderColor: t.border, backgroundColor: t.card }]}>
             <Icon name="search" size={19} color={t.text} />
           </Pressy>
         </View>

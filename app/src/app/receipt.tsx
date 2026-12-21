@@ -89,7 +89,7 @@ export default function ReceiptScreen() {
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 120, paddingHorizontal: 20 }}>
         <View style={styles.head}>
-          <Pressy onPress={() => router.back()} style={[styles.glass, { borderColor: t.border, backgroundColor: t.card }]}>
+          <Pressy onPress={() => router.back()} accessibilityLabel="Back" style={[styles.glass, { borderColor: t.border, backgroundColor: t.card }]}>
             <Icon name="back" size={20} color={t.text} />
           </Pressy>
           <Text style={[styles.title, { color: t.text }]}>Receipt</Text>

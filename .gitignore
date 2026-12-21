@@ -6,8 +6,8 @@ __pycache__/
 .venv/
 .env
 *.db
-android/
-ios/
+/app/android/
+/app/ios/
 # build outputs and anything machine- or key-specific
 apk/
 *.apk

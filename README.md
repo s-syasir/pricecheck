@@ -4,6 +4,10 @@ A private grocery price checker for Android. Scan a barcode, search by name, sna
 
 Everything runs on the phone. There is no account, no backend, no analytics and no ads. Photos are read on-device; only if you ask does one go to an [Ollama](https://ollama.com) server you run yourself. API keys you add are stored only on the phone.
 
+<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Best price per ounce"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Better deals nearby"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="Shopping list trip plan"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="Your stores"></p>
+
+More screenshots are in [`fastlane/metadata/android/en-US/images/phoneScreenshots`](fastlane/metadata/android/en-US/images/phoneScreenshots).
+
 ## Features
 
 - **Compare** every store's price for the exact item, ranked by total or per unit
@@ -13,6 +17,49 @@ Everything runs on the phone. There is no account, no backend, no analytics and 
 - **Your stores**: pick where you shop and how far you'll drive; everything else is hidden
 - **Price alerts** when a watched item drops, or another size becomes a better deal
 - **Photo identify**: read the label on-device, optional fallback to your own vision model
+
+## Install
+
+Download the APK from [Releases](https://github.com/s-syasir/pricecheck/releases). Android 7.0 or newer. Releases are signed with this certificate (SHA-256), which you can check with [AppVerifier](https://github.com/soupslurpr/AppVerifier):
+
+```
+1a:75:1e:06:ba:a3:5b:b5:03:40:de:a9:ea:84:71:3d:f0:43:ac:78:c5:ec:5d:8c:18:67:10:40:34:55:65:98
+```
+
+## Permissions
+
+| Permission | Why |
+| --- | --- |
+| Internet, network state | Look up products and prices |
+| Camera | Scan barcodes, labels and receipts |
+| Notifications | Price and better-deal alerts |
+| Run at startup, wake lock, foreground service | Re-schedule and finish the background price check |
+| Vibrate | Haptic feedback |
+
+No location (stores are picked from the ZIP you type), no contacts, no microphone, no storage access. Receipt photos from the gallery go through Android's photo picker, which only shares the one you choose. Unused permissions that Expo libraries add by default (Google push, Play install referrer, launcher badges, overlay) are stripped in `app.json`.
+
+## How it works
+
+```
+ barcode / name / photo / receipt
+            │
+            ▼
+ product catalogs ──> product (name, brand, size)
+ (Open Food Facts, UPCitemdb)        │
+                                     ▼
+          ┌── price sources, called straight from the phone ──┐
+          │ Kroger · Target · Whole Foods · Amazon ·           │
+          │ weekly ads · Open Prices · web snapshots · yours   │
+          └──────────────────────┬─────────────────────────────┘
+                                 ▼
+        match by barcode, or by brand + words + size
+                                 ▼
+        rank by total or per unit, filter to your stores
+                                 ▼
+     product screen · better deals · list trip plan · alerts
+```
+
+There is no server. Results are cached in SQLite on the phone (prices for 6 hours, products for 30 days), and settings, keys, lists, receipts and your prices never leave it.
 
 ## Getting started
 
@@ -24,6 +71,8 @@ Everything runs on the phone. There is no account, no backend, no analytics and 
    - **Ollama**: the address of your own server (e.g. over Tailscale) and a vision model such as `qwen3-vl:8b`.
 
 US stores only for now.
+
+**Tip:** scanning the barcode is the most reliable way in. Name search depends on Open Food Facts and UPCitemdb, which cover popular products well but miss some store brands and regional items; if search can't find something, scan it.
 
 ## Data sources
 
@@ -101,7 +150,7 @@ npx tsc --noEmit && npx expo lint
 npx expo run:android            # dev build on a device or emulator
 ```
 
-`scripts/build-apk.sh` makes a standalone release APK signed with your debug keystore. Machine-specific paths (a separate build folder, where to copy the APK) go in `scripts/local.env`; see `scripts/local.env.example`. If the repo lives on a filesystem that can't run builds (NTFS), set `PRICECHECK_BUILD` and use `scripts/sync-build.sh` to mirror it.
+`scripts/build-apk.sh` makes a standalone release APK, and `scripts/release.sh` wraps it for GitHub Releases (see [docs/RELEASING.md](docs/RELEASING.md)). Both sign with your debug keystore. Machine-specific paths (a separate build folder, where to copy the APK) go in `scripts/local.env`; see `scripts/local.env.example`. If the repo lives on a filesystem that can't run builds (NTFS), set `PRICECHECK_BUILD` and use `scripts/sync-build.sh` to mirror it.
 
 ## Checking the sources
 

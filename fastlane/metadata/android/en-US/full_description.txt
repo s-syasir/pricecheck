@@ -1,0 +1,16 @@
+<p>Scan a grocery barcode, search by name, snap the box or photograph a receipt, then see where it's cheapest by total price or per ounce. Everything runs on your phone: no account, no backend, no analytics, no ads.</p>
+
+<p><b>Features</b></p>
+<ul>
+<li><b>Compare</b> every store's price for the exact item, ranked by total or per unit, with the best pick and how much it saves.</li>
+<li><b>Better deals nearby</b>: other sizes of the same product and similar items that are cheaper per unit, limited to a reasonable size so bulk suggestions stay sensible.</li>
+<li><b>Shopping list</b> with a trip plan: the cheapest single store, or the best two-store split when it's worth the extra stop.</li>
+<li><b>Receipt scanning</b>: on-device text recognition saves every line as your price at that store and ticks off your list.</li>
+<li><b>Your stores</b>: pick where you shop and how far you'll drive; everything else is hidden.</li>
+<li><b>Price alerts</b> when a watched item drops, or a bigger size becomes the better deal.</li>
+<li><b>Photo identify</b>: read the label on the phone, with an optional fallback to a vision model on your own Ollama server.</li>
+</ul>
+
+<p><b>Prices from</b> Target, Whole Foods, weekly ads for about 45 chains (Costco, Walmart, Safeway, Grocery Outlet and more) and Open Prices with no setup. Kroger stores (Fred Meyer, QFC, Ralphs, King Soopers...) and Amazon work with free keys you add in Settings, stored only on the phone. US stores only.</p>
+
+<p>Several price sources are the unofficial endpoints the stores' own websites use. They can change without notice. PriceCheck is not affiliated with any retailer.</p>

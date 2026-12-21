@@ -106,16 +106,16 @@ export default function Scan() {
           Price<Text style={{ color: ACCENT }}>Check</Text>
         </Text>
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          <GlassButton icon="receipt" onPress={() => router.push('/receipt')} />
+          <GlassButton icon="receipt" label="Scan a receipt" onPress={() => router.push('/receipt')} />
           <View>
-            <GlassButton icon="cart" onPress={() => router.push('/list')} />
+            <GlassButton icon="cart" label="Shopping list" onPress={() => router.push('/list')} />
             {onList > 0 && (
               <View style={styles.badge} pointerEvents="none">
                 <Text style={styles.badgeText}>{onList > 99 ? '99+' : onList}</Text>
               </View>
             )}
           </View>
-          <GlassButton icon="settings" onPress={() => router.push('/settings')} />
+          <GlassButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
         </View>
       </View>
 
@@ -169,13 +169,13 @@ export default function Scan() {
         )}
 
         <View style={styles.controls}>
-          <GlassButton icon={torch ? 'torchOn' : 'torchOff'} active={torch} onPress={() => setTorch((v) => !v)} />
+          <GlassButton icon={torch ? 'torchOn' : 'torchOff'} label="Flashlight" active={torch} onPress={() => setTorch((v) => !v)} />
           <Pressy onPress={() => router.push('/search')} style={styles.searchBar} scaleTo={0.97}>
             <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
             <Icon name="search" size={19} color="#fff" />
             <Text style={styles.searchText}>Search products</Text>
           </Pressy>
-          <Pressy onPress={snap} style={styles.glass}>
+          <Pressy onPress={snap} accessibilityLabel="Identify from a photo" style={styles.glass}>
             <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
             {snapping ? <ActivityIndicator color="#fff" /> : <Icon name="camera" size={21} color="#fff" />}
           </Pressy>
@@ -185,9 +185,9 @@ export default function Scan() {
   );
 }
 
-function GlassButton({ icon, onPress, active }: { icon: 'settings' | 'torchOn' | 'torchOff' | 'cart' | 'receipt'; onPress: () => void; active?: boolean }) {
+function GlassButton({ icon, onPress, active, label }: { icon: 'settings' | 'torchOn' | 'torchOff' | 'cart' | 'receipt'; onPress: () => void; active?: boolean; label: string }) {
   return (
-    <Pressy onPress={onPress} style={[styles.glass, active && { backgroundColor: 'rgba(255,255,255,0.9)' }]}>
+    <Pressy onPress={onPress} accessibilityLabel={label} style={[styles.glass, active && { backgroundColor: 'rgba(255,255,255,0.9)' }]}>
       {!active && <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />}
       <Icon name={icon} size={20} color={active ? '#000' : '#fff'} />
     </Pressy>

@@ -1,0 +1,1 @@
+First release: compare prices across stores, better sizes, shopping list trip plans, receipt scanning, your stores and price alerts.
